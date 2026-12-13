@@ -1,6 +1,6 @@
 #!name=番茄系去广告（番茄小说/畅听/红果）
-#!desc=拦截穿山甲广告 SDK 与埋点域名
-#!system=ios
+#!desc=番茄系去广告
+#!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/fanqie.png
 
 # ============================================================
 # v2 说明：脚本不再需要「切模式」
@@ -40,8 +40,39 @@ DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
 DOMAIN-SUFFIX,apm.snssdk.com,REJECT
 DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
 DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+# ---------- 档位 C： ----------
+DOMAIN,*default.ixigua.com,REJECT
+DOMAIN,*novelapp.ixigua.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
+DOMAIN,api.iegadp.qq.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,i.snssdk.com,REJECT
+DOMAIN,i.snssdk.com,REJECT
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,is.snssdk.com,REJECT
+DOMAIN,mcs.snssdk.com,REJECT
+DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+DOMAIN,security-lq.snssdk.com,REJECT
+DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
+DOMAIN,tnc3-aliec2.snssdk.com,REJECT
+DOMAIN,tnc3-alisc1.snssdk.com,REJECT
+DOMAIN,v6-novelapp.ixigua.com,REJECT
+DOMAIN-KEYWORD,zijieapi,REJECT
+DOMAIN-SUFFIX,bytedance.com,REJECT
+DOMAIN-SUFFIX,bytegoofy.com,REJECT
+DOMAIN-SUFFIX,byteimg.com,DIRECT
+DOMAIN-SUFFIX,byteorge.com,REJECT
+IP-CIDR,101.36.166.16/32,REJECT,no-resolve
+IP-CIDR,117.71.105.23/32,REJECT,no-resolve
+IP-CIDR,117.92.229.188/32,REJECT,no-resolve
+IP-CIDR,180.96.2.114/32,REJECT,no-resolve
+IP-CIDR,218.94.207.205/32,REJECT,no-resolve
+IP-CIDR,49.71.37.101/32,REJECT,no-resolve
 
-# ---------- 档位 C：有风险，默认注释掉 ----------
+# ---------- 档位D：有风险，默认注释掉 ----------
 # log.snssdk.com 是 AppLog 主通道，部分版本的登录/风控也复用；
 # gurd.snssdk.com 是设备注册，拦了可能触发"环境异常"。
 # DOMAIN-SUFFIX,log.snssdk.com,REJECT
@@ -52,15 +83,28 @@ DOMAIN-SUFFIX,dig.bdurl.net,REJECT
 #   reading.snssdk.com                    （H5 页面/接口）
 #   api.fqnovel.com
 #   lf3-reading.fqnovelpic.com            （封面/插图 CDN）
-
-
 [Script]
 
 # 信息流广告过滤 + 结构日志。远程脚本，Loon 首次自动下载并缓存。
 http-response ^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|imapi-oth\.zijieapi\.com)/ script-path=https://raw.githubusercontent.com/taiji951906413/fanqie-loon/refs/heads/main/fanqie_ad_filter.js, requires-body=true, max-size=0, timeout=30
 
+[URL Rewrite]
+# 番茄小说去章末广告
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
+^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+ _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer _ reject
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package _ reject
+^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg _ reject
+^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad _ reject
+^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ _ reject
+^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4 _ reject
+^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ _ reject
+^http:\/\/.+\.byteimg\.com\/ad-app-package _ reject
+^http:\/\/.+\.byteimg\.com\/web\.business\.image _ reject
+^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ _ reject
 
 [MITM]
-
 # 只对接口域名做 MITM，不碰图片/CDN，省电省流量
-hostname = %APPEND% *.fqnovel.com, *.snssdk.com, *.zijieapi.com
+hostname = %APPEND% *.fqnovel.com, *.snssdk.com, *.zijieapi.com, *.pangolin-sdk-toutiao.com,*default.ixigua.com

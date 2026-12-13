@@ -40,39 +40,8 @@ DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
 DOMAIN-SUFFIX,apm.snssdk.com,REJECT
 DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
 DOMAIN-SUFFIX,dig.bdurl.net,REJECT
-# ---------- 档位 C： ----------
-DOMAIN,*default.ixigua.com,REJECT
-DOMAIN,*novelapp.ixigua.com,REJECT
-DOMAIN,activity-ag.awemeughun.com,REJECT
-DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
-DOMAIN,api.iegadp.qq.com,REJECT
-DOMAIN,dig.bdurl.net,REJECT
-DOMAIN,i.snssdk.com,REJECT
-DOMAIN,i.snssdk.com,REJECT
-DOMAIN,i-lq.snssdk.com,REJECT
-DOMAIN,is.snssdk.com,REJECT
-DOMAIN,mcs.snssdk.com,REJECT
-DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
-DOMAIN,p6-ad-sign.byteimg.com,REJECT
-DOMAIN,p9-ad-sign.byteimg.com,REJECT
-DOMAIN,security-lq.snssdk.com,REJECT
-DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
-DOMAIN,tnc3-aliec2.snssdk.com,REJECT
-DOMAIN,tnc3-alisc1.snssdk.com,REJECT
-DOMAIN,v6-novelapp.ixigua.com,REJECT
-DOMAIN-KEYWORD,zijieapi,REJECT
-DOMAIN-SUFFIX,bytedance.com,REJECT
-DOMAIN-SUFFIX,bytegoofy.com,REJECT
-DOMAIN-SUFFIX,byteimg.com,DIRECT
-DOMAIN-SUFFIX,byteorge.com,REJECT
-IP-CIDR,101.36.166.16/32,REJECT,no-resolve
-IP-CIDR,117.71.105.23/32,REJECT,no-resolve
-IP-CIDR,117.92.229.188/32,REJECT,no-resolve
-IP-CIDR,180.96.2.114/32,REJECT,no-resolve
-IP-CIDR,218.94.207.205/32,REJECT,no-resolve
-IP-CIDR,49.71.37.101/32,REJECT,no-resolve
 
-# ---------- 档位D：有风险，默认注释掉 ----------
+# ---------- 档位C：有风险，默认注释掉 ----------
 # log.snssdk.com 是 AppLog 主通道，部分版本的登录/风控也复用；
 # gurd.snssdk.com 是设备注册，拦了可能触发"环境异常"。
 # DOMAIN-SUFFIX,log.snssdk.com,REJECT
